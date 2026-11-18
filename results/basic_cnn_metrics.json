@@ -1,0 +1,7 @@
+{
+  "model": "basic_cnn",
+  "epochs": 15,
+  "validation_auc": 0.7060120657374662,
+  "final_train_loss": 0.6150603294372559,
+  "final_val_loss": 0.6186962127685547
+}
