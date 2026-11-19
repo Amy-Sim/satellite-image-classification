@@ -1,1 +1,4 @@
 /configs
+
+# Generated MobileNetV2 feature arrays
+/results/mobilenetv2_features/
