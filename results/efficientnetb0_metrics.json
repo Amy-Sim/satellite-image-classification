@@ -1,0 +1,26 @@
+{
+    "model": "EfficientNetB0 Feature Extraction",
+    "pretrained_weights": "imagenet",
+    "input_size": [
+        160,
+        160,
+        3
+    ],
+    "feature_dimension": 1280,
+    "backbone_frozen": true,
+    "preprocessing": "Built-in EfficientNetB0 preprocessing; float32 RGB pixels in [0, 255]",
+    "training_images": 1293,
+    "validation_images": 324,
+    "test_images": 724,
+    "feature_extraction_batch_size": 8,
+    "classifier_batch_size": 32,
+    "learning_rate": 0.001,
+    "maximum_epochs": 30,
+    "epochs_completed": 18,
+    "best_epoch": 13,
+    "best_validation_loss": 0.5391,
+    "validation_roc_auc": 0.7795,
+    "trainable_classifier_parameters": 1281,
+    "labeled_feature_extraction_minutes": 1.57,
+    "public_leaderboard_score_percent": null
+}
