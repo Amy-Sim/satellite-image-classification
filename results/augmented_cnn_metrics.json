@@ -1,0 +1,14 @@
+{
+    "model": "Augmented CNN",
+    "training_images_original": 1293,
+    "training_images_augmented": 10344,
+    "validation_images": 324,
+    "epochs": 15,
+    "batch_size": 32,
+    "validation_roc_auc": 0.6927397545246515,
+    "final_training_loss": 0.5288332104682922,
+    "final_validation_loss": 0.6095267534255981,
+    "lowest_validation_loss": 0.5974203944206238,
+    "public_leaderboard_score_percent": 57.727,
+    "training_time_minutes_approx": 55
+}
