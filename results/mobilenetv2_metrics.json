@@ -1,0 +1,23 @@
+{
+    "model": "MobileNetV2 Feature Extraction",
+    "pretrained_weights": "imagenet",
+    "input_size": [
+        160,
+        160,
+        3
+    ],
+    "feature_dimension": 1280,
+    "backbone_frozen": true,
+    "training_images": 1293,
+    "validation_images": 324,
+    "test_images": 724,
+    "batch_size": 32,
+    "feature_extraction_batch_size": 8,
+    "epochs_completed": 13,
+    "best_epoch": 8,
+    "best_validation_loss": 0.620527446269989,
+    "validation_roc_auc": 0.7126274183482422,
+    "trainable_classifier_parameters": 1281,
+    "training_feature_extraction_seconds": 54.0,
+    "public_leaderboard_score_percent": null
+}
