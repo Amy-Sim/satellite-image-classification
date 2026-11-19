@@ -2,3 +2,5 @@
 
 # Generated MobileNetV2 feature arrays
 /results/mobilenetv2_features/
+/results/efficientnetb0_features/
+/results/densenet121_features/
