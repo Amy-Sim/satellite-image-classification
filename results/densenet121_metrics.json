@@ -1,0 +1,26 @@
+{
+    "model": "DenseNet121 Feature Extraction",
+    "pretrained_weights": "imagenet",
+    "input_size": [
+        160,
+        160,
+        3
+    ],
+    "feature_dimension": 1024,
+    "backbone_frozen": true,
+    "preprocessing": "tensorflow.keras.applications.densenet.preprocess_input",
+    "training_images": 1293,
+    "validation_images": 324,
+    "test_images": 724,
+    "feature_extraction_batch_size": 8,
+    "classifier_batch_size": 32,
+    "learning_rate": 0.001,
+    "maximum_epochs": 30,
+    "epochs_completed": 19,
+    "best_epoch": 14,
+    "best_validation_loss": 0.6002667546272278,
+    "validation_roc_auc": 0.7283128770542958,
+    "trainable_classifier_parameters": 1025,
+    "labeled_feature_extraction_minutes": 2.41,
+    "public_leaderboard_score_percent": null
+}
