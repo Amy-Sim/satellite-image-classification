@@ -4,3 +4,4 @@
 /results/mobilenetv2_features/
 /results/efficientnetb0_features/
 /results/densenet121_features/
+/src/__pycache__/
