@@ -1,6 +1,6 @@
 # Reproducibility
 
-The reference environment uses Python 3.13.2 and the package versions in `requirements.txt`. Historical notebook metadata identifies Python 3.13.1–3.13.5. Full dependency versions, hardware details, and deterministic execution settings for the original runs were unavailable. Use the saved metrics for historical comparisons. Keras may need network access to download ImageNet weights on the first run.
+The reference environment uses Python 3.13.2 and the package versions in `requirements.txt`. The notebooks were originally run with Python 3.13.1–3.13.5. Exact reproduction can vary because the original dependency versions, hardware, and determinism settings were only partially recorded. Keras may download ImageNet weights on the first run.
 
 From the repository root, create and activate a virtual environment with Python 3.13, install `requirements.txt`, and start Jupyter in the notebooks directory:
 
@@ -14,7 +14,7 @@ python -m jupyterlab
 
 ## Local data and notebooks
 
-Place authorized labelled PNGs and `data.csv` under `data/train/` and unlabelled PNGs under `data/test/`. The label CSV uses `index,label`. Retain the original label row order, and use the original `configs/splits/train.csv` and `val.csv` if available.
+The course dataset is required for training and evaluation. If you have authorized access, place the labelled PNGs and `data.csv` under `data/train/` and unlabelled PNGs under `data/test/`. The label CSV uses `index,label`. Retain the original label row order, and use the original `configs/splits/train.csv` and `val.csv` if available.
 
 1. Run `01_data_exploration.ipynb` to check images and generate the stratified 80/20 split using seed 42. Preserve existing split files before running because this notebook regenerates them.
 2. Run notebooks 02 and 03 for the basic and augmented CNNs.

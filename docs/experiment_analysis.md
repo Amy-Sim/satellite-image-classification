@@ -1,12 +1,12 @@
 # Experiment analysis
 
-## Measurement and evidence
+## Evaluation setup
 
 The individual experiments here report validation ROC-AUC on the fixed 324-image holdout. Experiments evaluated on other splits require separate comparisons. Fitting-subset ROC-AUC uses the 1,293 images that supplied optimizer updates. All-labelled ROC-AUC uses all 1,617 labelled images. For the refitted logistic regression and RBF SVM classifiers, all 1,617 labels contributed to fitting. For DenseNet fine-tuning, the metric combines the fitting and holdout examples. The holdout also informed checkpoint selection, so the all-labelled metric is descriptive and provides no independent generalization estimate.
 
-The course scoring specification splits the 724 competition images into equal public and private halves. It gives the displayed score as 100 × 2 × (ROC-AUC − 0.5), so dividing the displayed percentage number by 200 and adding 0.5 recovers approximate public ROC-AUC. The scores below are rounded leaderboard records. Private results are unavailable.
+The competition splits the 724 test images into equal public and private halves. It gives the displayed score as 100 × 2 × (ROC-AUC − 0.5), so dividing the displayed percentage number by 200 and adding 0.5 recovers approximate public ROC-AUC. The scores below are rounded leaderboard records. Private results are unavailable.
 
-The individual submission log supplies the baseline scores. Its DenseNet121 and MobileNetV2 filenames differ in capitalization from the local exports, and the frozen-backbone JSON files leave public scores blank. The log provides a reported model-level pairing, with no server submission IDs. The later DenseNet121 and ensemble evidence comes from the team experiment records, including saved metrics, configuration, and prediction files. See the local [baseline metric reports](../results/) and [later aggregate metrics](../experiments/recorded_metrics/).
+I report baseline public scores from my submission log, which identifies the models but lacks leaderboard submission IDs. Notebook 10 records the multiview EfficientNet result, and team experiment records supply the later DenseNet121 and ensemble scores. The [baseline metric reports](../results/) and [later aggregate metrics](../experiments/recorded_metrics/) contain the saved measurements.
 
 ## Baselines and frozen transfer learning
 
@@ -18,11 +18,11 @@ The frozen ImageNet models use 160 px inputs, global average pooling and a singl
 
 ## Multiview EfficientNet and cached classifier search
 
-Amy implemented notebooks 08–10 and the standalone multiview module. Notebooks 08 and 09 use frozen ImageNet EfficientNetB0 and EfficientNetV2B0 backbones at 256 px. Each image is processed at four right-angle rotations with and without a horizontal reflection. The pipeline concatenates global-average and global-max pooled features per view and averages across the eight views, yielding 2,560 features per backbone.
+I implemented notebooks 08–10 and the standalone multiview module. Notebooks 08 and 09 use frozen ImageNet EfficientNetB0 and EfficientNetV2B0 backbones at 256 px. Each image is processed at four right-angle rotations with and without a horizontal reflection. The pipeline concatenates global-average and global-max pooled features per view and averages across the eight views, yielding 2,560 features per backbone.
 
 Notebook 09 caches completed feature batches under `data/.multiview_cache/`. The cache key includes the backbone, software versions, view and batch settings, and ordered image names, sizes and modification timestamps. Each batch is written to a temporary file and renamed into place so interrupted runs can reuse finished batches. For each backbone, the notebook fits standardized logistic regression and an RBF SVM on the fitting split. It converts the decision scores into percentile ranks within each evaluation split and averages the ranks equally. Submission classifiers are refitted on all labelled images after holdout evaluation.
 
-| Amy’s experiment | Validation ROC-AUC | Recorded public score | Evidence |
+| Experiment | Validation ROC-AUC | Recorded public score | Source |
 | --- | ---: | ---: | --- |
 | Notebook 09, eight-view EfficientNet rank ensemble | 0.928521 | 89.865% | Notebook 10 records the 324-image holdout ROC-AUC and public leaderboard score. The latter implies public ROC-AUC of approximately 0.949325. |
 | Notebook 10, cached classifier and feature search | — | — | Implementation available. Matching saved output and submission evidence are unavailable. |
@@ -33,7 +33,7 @@ Notebook 10 reuses the exact notebook 09 caches. It compares each backbone indiv
 
 ## DenseNet121 classifier tuning and feature fusion
 
-On the same frozen DenseNet121 features, five-fold stratified search on the fitting subset gave mean CV ROC-AUC of 0.768411 (logistic) and 0.756743 (RBF SVM). With the selected pipelines, the holdout yielded 0.760558 and 0.768088, respectively. The selected logistic configuration uses standard scaling and C = 0.01. The selected SVM uses C = 10 and gamma = 0.0001. After refitting on all labels, all-labelled AUCs were 0.956479 and 0.957468. The high refit AUCs describe the fitted data. Public scores for the refitted classifiers are unavailable. For the frozen DenseNet121 sigmoid baseline, the saved predictions for all 1,617 labelled images independently reproduces an **all-labelled ROC-AUC of 0.838483**. Its 324-image validation ROC-AUC remains 0.728313. The rounded summary gives a public score of 49.37%. The submission log gives 49.372%, implying approximately 0.746860 public ROC-AUC.
+On the same frozen DenseNet121 features, five-fold stratified search on the fitting subset gave mean CV ROC-AUC of 0.768411 (logistic) and 0.756743 (RBF SVM). With the selected pipelines, the holdout yielded 0.760558 and 0.768088, respectively. The selected logistic configuration uses standard scaling and C = 0.01. The selected SVM uses C = 10 and gamma = 0.0001. After refitting on all labels, all-labelled AUCs were 0.956479 and 0.957468. The high refit AUCs describe the fitted data. Public scores for the refitted classifiers are unavailable. Recomputing ROC-AUC from the frozen DenseNet121 sigmoid baseline’s saved predictions for all 1,617 labelled images gives **0.838483**. Its 324-image validation ROC-AUC remains 0.728313. The rounded summary gives a public score of 49.37%. The submission log gives 49.372%, implying approximately 0.746860 public ROC-AUC.
 
 The multiview script averages global-average and global-max pooled features over eight orientations at 256 px to produce a 2,048-dimensional DenseNet121 feature vector. It evaluates DenseNet-only classifiers and rank ensembles, and supports additional fusion with EfficientNetB0 and EfficientNetV2B0 caches. I have no verified result for the full three-backbone fusion run. Multiview feature averaging happens before classification. Fine-tuning TTA averages predictions after classification.
 
@@ -60,9 +60,9 @@ Saved predictions independently reproduced run 06 validation AUC and all-labelle
 
 The individual five-baseline blends recorded validation AUCs of 0.8097 (equal weight), 0.8144 (tuned weights), and 0.8136 (equal ranks), with public scores of 66.425%, 67.974%, and 68.819%. The equal-weight improvement over frozen EfficientNetB0 had a recorded 95% bootstrap interval of [−0.0051, 0.0668], which spans zero.
 
-Amy matched teammate scores by image ID and averaged continuous predictions. Different architectures can make complementary ranking errors. The recorded data show the three-family blend beating the five-family blend on the public subset, but the source of the improvement remains a hypothesis.
+I matched teammate scores by image ID and averaged their predictions. Different architectures can make complementary ranking errors. The recorded data show the three-family blend beating the five-family blend on the public subset, but the source of the improvement remains a hypothesis.
 
-| Equal-weight candidate | Components and ownership | All-labelled ROC-AUC | Public score | Implied public ROC-AUC |
+| Equal-weight candidate | Component models and contributors | All-labelled ROC-AUC | Public score | Implied public ROC-AUC |
 | --- | --- | ---: | ---: | ---: |
 | Selected blend 1 | Anthony’s ResNet-18 B, Rion’s EfficientNet B0/B3, Amy’s DenseNet121 run 06 | 0.999679795 | 98.194% | 0.990970 |
 | Top 3 | Takito’s ConvNeXt-Tiny, Mar’s Swin-Tiny, Anthony’s ResNet-18 B | 0.999993329 | 99.511% | 0.997555 |
