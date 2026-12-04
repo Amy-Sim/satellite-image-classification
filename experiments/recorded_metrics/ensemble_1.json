@@ -1,0 +1,6 @@
+{
+  "all_train_roc_auc": 0.999679795,
+  "public_score_percent": 98.194,
+  "public_roc_auc": 0.990970000,
+  "generalization_gap": 0.008709795
+}

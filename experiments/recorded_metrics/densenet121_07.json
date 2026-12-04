@@ -1,0 +1,16 @@
+{
+  "selected_stage": "fine",
+  "head_validation_auc": 0.7782816725608487,
+  "fine_validation_auc": 0.8692323694612024,
+  "validation_tta_auc": 0.8924485125858123,
+  "fitting_subset_auc": 0.9586418529951609,
+  "training_auc": 0.9460588109723556,
+  "image_size": 256,
+  "batch_size": 8,
+  "unfrozen_dense_blocks": 1,
+  "head_lr": 0.001,
+  "fine_lr": 1e-05,
+  "head_epochs": 3,
+  "fine_epochs": 6,
+  "tta_views": 8
+}

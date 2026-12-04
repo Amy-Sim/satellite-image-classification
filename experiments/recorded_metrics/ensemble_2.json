@@ -1,0 +1,14 @@
+{
+  "top3": {
+    "all_train_roc_auc": 0.9999933290639342,
+    "public_score_percent": 99.511,
+    "public_roc_auc": 0.997555,
+    "generalization_gap": 0.0024383290639342
+  },
+  "five_families": {
+    "all_train_roc_auc": 0.9999933290639342,
+    "public_score_percent": 99.246,
+    "public_roc_auc": 0.99623,
+    "generalization_gap": 0.0037633290639342842
+  }
+}

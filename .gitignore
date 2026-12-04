@@ -1,7 +1,34 @@
-/configs
+# Authorized competition workspace and generated experiments
+/data/
+/configs/
+/assets/
+/.local/
+/results/*
+!/results/*_metrics.json
+/experiments/runs/
+*/predictions/
+*/submissions/
+*.csv
+*.npy
+*.npz
+*.keras
+*.h5
+*.hdf5
+*.ckpt*
+*.tfrecord*
+*.joblib
+*.pkl
+*.parquet
+*.pdf
 
-# Generated MobileNetV2 feature arrays
-/results/mobilenetv2_features/
-/results/efficientnetb0_features/
-/results/densenet121_features/
-/src/__pycache__/
+# Environments, caches, and editor artifacts
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+*.py[cod]
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
