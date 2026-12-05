@@ -1,0 +1,296 @@
+{
+  "evaluator": "STAT440 Project 2 ROC-AUC",
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "seed": 440,
+  "backbones": {
+    "dinov2_vits14": {
+      "source": "facebookresearch/dinov2:main",
+      "image_size": 140,
+      "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    },
+    "convnext_tiny": {
+      "source": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "image_size": 128,
+      "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"
+    },
+    "swin_t": {
+      "source": "https://download.pytorch.org/models/swin_t-704ceda3.pth",
+      "image_size": 128,
+      "sha256": "704ceda373461b0a224fcdddd75cd2a5e9f8064512ed47adbddef7f343fd147b"
+    }
+  },
+  "input_sha256": {
+    "train.zip": "dd9aa754fe6c6af99cabc61a43d0b35329420fefdb56c0fa5ae184ca6dee6538",
+    "test.zip": "7d1fc37b5b08a5d70d61e637bb04340a756a2d01a43a28af878c0a8f98e7b0b4"
+  },
+  "software": {
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "sklearn": "1.9.0"
+  },
+  "fold_auc": {
+    "backbone_alone": {
+      "mean": 0.8217198828355421,
+      "min": 0.8030936454849499,
+      "max": 0.8346319628647215,
+      "std": 0.014780077461357734
+    },
+    "nested_selection": {
+      "mean": 0.8416892370432377,
+      "min": 0.8239548494983278,
+      "max": 0.8479096989966554,
+      "std": 0.009980512321165707
+    },
+    "three_logit": {
+      "mean": 0.8419104485528675,
+      "min": 0.8183946488294315,
+      "max": 0.8561454849498328,
+      "std": 0.014820309204632185
+    },
+    "three_probability": {
+      "mean": 0.8423189280635721,
+      "min": 0.8195234113712374,
+      "max": 0.8602006688963211,
+      "std": 0.014910773486776418
+    },
+    "two_probability": {
+      "mean": 0.8407655840372048,
+      "min": 0.8239548494983278,
+      "max": 0.8479096989966554,
+      "std": 0.009792969804568901
+    }
+  },
+  "test_choice": "two_probability",
+  "public_score_percent": 64.53,
+  "public_roc_auc": 0.82265,
+  "public_score_source": "Recorded leaderboard display",
+  "folds": [
+    {
+      "fold": 1,
+      "method": "backbone_alone",
+      "inner_choice": "two_probability",
+      "auc": 0.8346319628647215,
+      "wrong_pairs": 3990,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24128
+    },
+    {
+      "fold": 1,
+      "method": "two_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8450762599469497,
+      "wrong_pairs": 3738,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24128
+    },
+    {
+      "fold": 1,
+      "method": "three_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8400613395225465,
+      "wrong_pairs": 3859,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24128
+    },
+    {
+      "fold": 1,
+      "method": "three_logit",
+      "inner_choice": "two_probability",
+      "auc": 0.838071949602122,
+      "wrong_pairs": 3907,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24128
+    },
+    {
+      "fold": 1,
+      "method": "nested_selection",
+      "inner_choice": "two_probability",
+      "auc": 0.8450762599469497,
+      "wrong_pairs": 3738,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24128
+    },
+    {
+      "fold": 2,
+      "method": "backbone_alone",
+      "inner_choice": "three_logit",
+      "auc": 0.8321614312460994,
+      "wrong_pairs": 4034,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24035
+    },
+    {
+      "fold": 2,
+      "method": "two_probability",
+      "inner_choice": "three_logit",
+      "auc": 0.8405242354899105,
+      "wrong_pairs": 3833,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24035
+    },
+    {
+      "fold": 2,
+      "method": "three_probability",
+      "inner_choice": "three_logit",
+      "auc": 0.8428125650093612,
+      "wrong_pairs": 3778,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24035
+    },
+    {
+      "fold": 2,
+      "method": "three_logit",
+      "inner_choice": "three_logit",
+      "auc": 0.8451425005200749,
+      "wrong_pairs": 3722,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24035
+    },
+    {
+      "fold": 2,
+      "method": "nested_selection",
+      "inner_choice": "three_logit",
+      "auc": 0.8451425005200749,
+      "wrong_pairs": 3722,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 24035
+    },
+    {
+      "fold": 3,
+      "method": "backbone_alone",
+      "inner_choice": "two_probability",
+      "auc": 0.830309364548495,
+      "wrong_pairs": 4059,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 3,
+      "method": "two_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8463628762541806,
+      "wrong_pairs": 3675,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 3,
+      "method": "three_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8602006688963211,
+      "wrong_pairs": 3344,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 3,
+      "method": "three_logit",
+      "inner_choice": "two_probability",
+      "auc": 0.8561454849498328,
+      "wrong_pairs": 3441,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 3,
+      "method": "nested_selection",
+      "inner_choice": "two_probability",
+      "auc": 0.8463628762541806,
+      "wrong_pairs": 3675,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 4,
+      "method": "backbone_alone",
+      "inner_choice": "two_probability",
+      "auc": 0.8084030100334448,
+      "wrong_pairs": 4583,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 4,
+      "method": "two_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8479096989966554,
+      "wrong_pairs": 3638,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 4,
+      "method": "three_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8489966555183946,
+      "wrong_pairs": 3612,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 4,
+      "method": "three_logit",
+      "inner_choice": "two_probability",
+      "auc": 0.8517976588628762,
+      "wrong_pairs": 3545,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 4,
+      "method": "nested_selection",
+      "inner_choice": "two_probability",
+      "auc": 0.8479096989966554,
+      "wrong_pairs": 3638,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 5,
+      "method": "backbone_alone",
+      "inner_choice": "two_probability",
+      "auc": 0.8030936454849499,
+      "wrong_pairs": 4710,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 5,
+      "method": "two_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8239548494983278,
+      "wrong_pairs": 4211,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 5,
+      "method": "three_probability",
+      "inner_choice": "two_probability",
+      "auc": 0.8195234113712374,
+      "wrong_pairs": 4317,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 5,
+      "method": "three_logit",
+      "inner_choice": "two_probability",
+      "auc": 0.8183946488294315,
+      "wrong_pairs": 4344,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    },
+    {
+      "fold": 5,
+      "method": "nested_selection",
+      "inner_choice": "two_probability",
+      "auc": 0.8239548494983278,
+      "wrong_pairs": 4211,
+      "tied_pairs": 0,
+      "positive_negative_pairs": 23920
+    }
+  ]
+}

@@ -24,11 +24,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("inputs", type=Path, nargs="+")
+    parser.add_argument("--method", choices=("probability", "logit"), default="probability")
+    parser.add_argument("--weights", help="Comma-separated weights in input order")
     args = parser.parse_args()
     if len(set(path.resolve() for path in args.inputs)) != len(args.inputs):
         parser.error("Provide each model file once.")
     if len(args.inputs) < 2:
         parser.error("Provide predictions from at least two models.")
+
+    weights = None
+    if args.weights is not None:
+        try:
+            weights = [float(value) for value in args.weights.split(",")]
+        except ValueError:
+            parser.error("Weights must be comma-separated numbers.")
+        if (len(weights) != len(args.inputs)
+                or any(not math.isfinite(weight) or not 0 <= weight <= 1 for weight in weights)
+                or not math.isclose(math.fsum(weights), 1)):
+            parser.error("Provide one nonnegative weight per input, summing to one.")
 
     predictions = [read_scores(path) for path in args.inputs]
     expected_ids = predictions[0].keys()
@@ -40,7 +53,16 @@ def main():
         writer = csv.writer(stream)
         writer.writerow(["index", "score"])
         for image_id in sorted(expected_ids):
-            mean = math.fsum(scores[image_id] for scores in predictions) / len(predictions)
+            values = [scores[image_id] for scores in predictions]
+            if args.method == "logit":
+                clipped = [min(max(value, 1e-6), 1 - 1e-6) for value in values]
+                values = [math.log(value / (1 - value)) for value in clipped]
+            if weights is None:
+                mean = math.fsum(values) / len(values)
+            else:
+                mean = math.fsum(weight * value for weight, value in zip(weights, values))
+            if args.method == "logit":
+                mean = 1 / (1 + math.exp(-mean))
             writer.writerow([image_id, f"{mean:.12g}"])
     print(f"Wrote {len(expected_ids)} averaged predictions to {args.output}")
 

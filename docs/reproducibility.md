@@ -61,3 +61,20 @@ Use Takito’s combined-search winner, Mar’s tuned 224 px eight-view submissio
 ```text
 python experiments/ensemble/calculate_ensemble_auc.py --run-dir path/to/06 --inputs-dir path/to/authorized-predictions --data-dir data/train
 ```
+
+## Follow-up ensembles
+
+Use authorized local component prediction files with the same 724 image IDs and the columns `index,score`. For equal probabilities, use the default averaging method. To reproduce the equal logit comparison, pass `--method logit`. For the 99:1 probability blend, supply the DINOv2 file first and pass `--weights 0.99,0.01`.
+
+```sh
+python experiments/ensemble/average_selected_models.py .local/probability.csv .local/dino.csv .local/convnext.csv .local/swin.csv
+python experiments/ensemble/average_selected_models.py .local/logit.csv .local/dino.csv .local/convnext.csv .local/swin.csv --method logit
+```
+
+The frozen-feature experiment additionally requires compatible PyTorch and torchvision builds. DINOv2 loads through the official PyTorch Hub repository. The recorded run used PyTorch 2.15.0+cpu and torchvision 0.29.2+cpu. The script downloads pretrained weights and processes the course images locally. Choose a new output directory under the ignored `.local/` folder.
+
+```sh
+python experiments/ensemble/nested_oof.py --train .local/train.zip --test .local/test.zip --output .local/nested-oof
+```
+
+The two course ZIPs should contain `train/data.csv`, `train/K####.png`, and `test/K####.png` in their respective archives. The run writes fold metrics, a run record, individual out-of-fold predictions, and a submission CSV. Keep the individual predictions and the course dataset local.

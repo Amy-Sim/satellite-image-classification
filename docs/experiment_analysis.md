@@ -69,3 +69,23 @@ I matched teammate scores by image ID and averaged their predictions. Different 
 | Five families | Top 3 plus Rion’s EfficientNet B0/B3 and Amy’s DenseNet121 run 06 | 0.999993329 | 99.246% | 0.996230 |
 
 All three blends’ test predictions and all-labelled AUCs were independently reproduced from their component CSVs. The DenseNet121 run 06 and Rion EfficientNet validation exports cover the same 324 IDs, which were independently reproduced from the seed-42 stratified split. No independent common validation AUC is reported for these three team blends. The 99.511% value is recorded in Amy’s ensemble report and metrics without an independently accessible leaderboard entry. Public leaderboard tuning repeatedly selects against only 362 images. A high score on that subset can reflect selection effects, and private scores or independent group-based evaluation are needed for a stronger generalization claim.
+
+## Follow-up ensemble comparisons
+
+| Method | All-train ROC-AUC | Public score | Implied public ROC-AUC | All-train minus public AUC |
+| --- | ---: | ---: | ---: | ---: |
+| ConvNeXt, DINOv2 and Swin, equal probability average | 0.999998332 | 99.951% | 0.999755 | 0.000243 |
+| Same checkpoints, equal logit average | 1.000000000 | 99.979% | 0.999895 | 0.000105 |
+| DINOv2 and multiscale EfficientNet, 99:1 probability average | 0.999994997 | 99.979% | 0.999895 | 0.000100 |
+
+The equal probability average gained 0.440 percentage points over the earlier ConvNeXt/Swin/ResNet-18 blend. Both the third model and the ConvNeXt checkpoint changed, so the comparison does not isolate the source of the gain. The follow-up probability and logit averages used identical checkpoint predictions with fixed equal weights. The logit average clipped probabilities to [1e-6, 1 - 1e-6] before applying the logit. It scored 0.028 percentage points higher on the public split.
+
+All-train ROC-AUC includes images used to fit the component models. The very small gaps and the perfect all-train ranking describe these fitted predictions and a single public split. Private performance and common out-of-fold performance for the fine-tuned three-model blends are unknown.
+
+## Nested evaluation with frozen features
+
+A separate CPU experiment used frozen DINOv2 ViT-S/14, ConvNeXt-Tiny and Swin-Tiny features with logistic regression. Five outer folds evaluated the selection procedure. Three inner folds chose among DINOv2 alone, the equal DINOv2/ConvNeXt probability average, and the three-model probability and logit averages. Outer evaluation images were excluded from fitting the classifiers and choosing the blend. An ensemble needed to beat DINOv2 in at least two inner folds and improve mean inner AUC. Otherwise the procedure kept DINOv2.
+
+The selection procedure scored **0.841689 mean outer-fold ROC-AUC**, with a fold range of **0.823955–0.847910**. DINOv2 alone averaged **0.821720**. The selection procedure improved on it in all five folds. The test submission used the equal DINOv2/ConvNeXt probability average and recorded **64.53%** public score, equivalent to **0.822650** ROC-AUC. These results measure the frozen-feature pipeline. Validating the fine-tuned ensembles under the same protocol would require repeating their fine-tuning inside each split. The folds were stratified by class at the image level, so this experiment also leaves geographic independence unverified.
+
+Aggregate results are in [ensemble_followup.json](../experiments/recorded_metrics/ensemble_followup.json) and [nested_oof_cpu.json](../experiments/recorded_metrics/nested_oof_cpu.json).
